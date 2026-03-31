@@ -1,0 +1,19 @@
+---
+title: "report"
+output: html_document
+---
+
+1. Introduction / Syfte
+2. Method
+3. Result
+4. Regression analysis
+5. Interpretation and conclusions
+  - What factors have a clear correlation with costs
+  - What is shown with the analysis
+  - What does the model miss
+  - What improvements can be made
+6. Limitations
+8. Self-reflection
+  - What do you think you did good
+  - What was most difficult
+  - What grade and motivation
