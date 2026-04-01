@@ -10,8 +10,6 @@ View(data_df)
 
 dim(data_df) # 1100 x 14
 
-str(data_df)
-
 
 # Description of the available variables
 glimpse(data_df)
@@ -33,11 +31,17 @@ glimpse(data_df)
 
 
 # Missing values overview
-colSums(is.na(data_df))
+missing_summary <- data_df %>% 
+  summarise(across(everything(), ~ sum(is.na(.)))) %>% 
+  pivot_longer(everything(), names_to = "variable", values_to = "n_missing") %>% 
+  mutate(pct_missing = round(n_missing / nrow(data_df) * 100, 1)) %>% 
+  filter(n_missing > 0)
 
-# bmi - 28
-# exercise_level - 22
-# annual_checkups - 20
+print(missing_summary)
+
+# bmi - 28 | 2,54%
+# exercise_level - 22 | 2%
+# annual_checkups - 20 | 1,81%
 
 
 # Check inconsistency in the data
@@ -48,18 +52,24 @@ sapply(data_df, class)
   # smoker
   # chronic_condition
 
+numeric_summary <- summary(data_df[c("age", "bmi", "children", "prior_accidents", 
+                  "prior_claims", "charges")])
 
-unique(data_df$region) # some values are repeated due to mismatch in low/upper case
+print(numeric_summary)
 
-unique(data_df$exercise_level)
 
-unique(data_df$plan_type) # some values are repeated due to mismatch in low/upper case
+cat_cols <- c("sex", "region", "smoker", "chronic_condition",
+              "exercise_level", "plan_type")
+
+checking_inconsistencies <- cat_cols %>%
+  set_names() %>% # there is no argument, so it uses the vector's values as names
+  map(~ sort(unique(data_df[[.x]])))
+
+print(checking_inconsistencies) # values in region, smoker, plan_type are repeated due to mismatch in low/upper case
 
 
 # Duplicates in the customer id?
 sum(duplicated(data_df$customer_id))
-
-
 
 
 
