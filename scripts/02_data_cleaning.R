@@ -16,6 +16,8 @@ colSums(is.na(data_clean))
 # Clean categorical variables
 data_clean <- data_clean %>% 
   mutate(
+    customer_id = str_trim(customer_id),
+    customer_id = str_to_upper(customer_id),
     region = str_trim(region),
     region = str_to_lower(region),
     smoker = str_trim(smoker),
@@ -34,16 +36,34 @@ print(checking_inconsistencies_data_clean)
 data_clean <- data_clean %>% 
   mutate(
     smoker = if_else(smoker == "yes", 1, 0, missing = NA),
-    chronic_condition = if_else(chronic_condition == "yes", 1, 0, missing = NA)
+    chronic_condition = if_else(chronic_condition == "yes", 1, 0, missing = NA),
+    sex = as.factor(sex),
+    region = as.factor(region),
+    exercise_level = factor(exercise_level,
+                               levels = c("low", "medium", "high"),
+                               ordered = TRUE),
+    plan_type = factor(plan_type,
+                       levels = c("basic", "standard", "premium"),
+                       ordered = TRUE),
+    age = as.integer(age),
+    annual_checkups = as.integer(annual_checkups),
+    children = as.integer(children),
+    prior_accidents = as.integer(prior_accidents),
+    prior_claims = as.integer(prior_claims)
   )
-################### This might not be the right way to convert into booleans
+
 data_clean
 
+# Binary variables like smoker and chronic_condition are encoded as booleans
+# rather than categorical since they have only two states. 
+# The rest of the categorical variables are converted to factors so R treats 
+# them as categorical rather than arbitrary strings. 
+# Numeric variables containing int are explicitly cast to integers as 
+# fractional values are meaningless in these cases.
+
+
+
 # Evaluate if new variables are needed and why. Create the relevant variables:
-  # BMI categories
-  # risk level variable
-  # age groups
-  # Combine variables if needed
 data_clean <- data_clean %>% 
   mutate(
     age_group = case_when(
@@ -52,22 +72,38 @@ data_clean <- data_clean %>%
       age >= 18 ~ "young adulthood",
       .default = NA_character_
     ),
-    .after = "age"   ################### this is not working properly
+    age_group = as.factor(age_group),
+    .after = "age"
   ) %>% 
   mutate(
     bmi_category = case_when(
-      bmi < 18.5 ~ "underweight",
-      bmi < 25   ~ "normal",
+      bmi <= 18.5 ~ "underweight",
+      bmi <= 25   ~ "normal",
       bmi < 30   ~ "overweight",
       bmi >= 30  ~ "obese",
       .default   = NA_character_
-    ),  
+    ),
+    bmi_category = factor(bmi_category,
+                             levels = c("underweight", "normal", "overweight", "obese"),
+                             ordered = TRUE),
     .after = bmi
   ) %>% 
   mutate(
     risk_score = prior_accidents + prior_claims,
     .after = prior_claims
-  )
-    
-  data_clean
-  
+  ) 
+
+# Three new variables were created to improve interpretability and capture 
+# non-linear patterns:
+  # - bmi_category groups continuous BMI values into clinically established 
+  # categories (underweight, normal, overweight, obese), making the relationship 
+  # between body weight and insurance costs easier to interpret and visualise
+  # - age_group similarly discretises age into meaningful life stages 
+  # (young adulthood, middle adulthood, late adulthood), since the relationship 
+  # between age and health costs is unlikely to be perfectly linear and grouping 
+  # helps reveal step-changes in risk
+  # - risk_score combines prior_accidents and prior_claims into a single composite 
+  # variable representing a customer's overall claims history, under the assumption 
+  # that both signals reflect the same underlying dimension of behavioural/health risk.
+
+write_csv(data_clean, "data/data_clean.csv", col_names = TRUE)
