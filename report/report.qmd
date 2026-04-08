@@ -1,0 +1,89 @@
+---
+title: "report"
+format: html
+---
+
+```{r}
+library(tidyverse)
+data_df <- read_csv("../data/insurance_costs.csv")
+source("../scripts/02_data_cleaning.R")
+source("../scripts/03_descriptive_analysis.R")
+source("../scripts/04_regression_analysis.R")
+```
+
+# 1. Introduction / goal
+
+The insurance company wants to better understand if pricing follows reasonable patterns and what are the factors tha influence prices the most. In addition, they want to know if a regression model can be used to support future pricing of similar customers.
+
+# 2. Method
+
+### Data understanding
+
+| Column | Description |
+|----|----|
+| customer_id | the id for each policyholder |
+| age | the age of the policyholder in years |
+| sex | the gender of the policyholder |
+| region | the geographical region where the policyholder lives |
+| bmi | body mass index of the policyholder |
+| children | the total number of children the policyholder has |
+| smoker | indicates whether the policyholder is a smoker or non-smoker |
+| chronic_condition | whether the policyholder has any diagnosed chronic illnesses |
+| exercise_level | self-reported level of physical activity |
+| plan_type | the type of insurance plan chosen |
+| prior_accidents | number of prior accidents involving the policyholder |
+| prior_claims | number of insurance claims made by the policyholder before |
+| annual_checkups | whether the policyholder has undergone regular health checkups |
+| charges | the total cost charged for insurance |
+
+```{r}
+glimpse(data_df)
+```
+
+```{r}
+missing_summary
+```
+
+```{r}
+checking_inconsistencies
+```
+
+Upon checking string values, there are inconsistencies in columns like `region`, `smoker` and `plan_type`: values are repeated due to mismatch in low/upper case.
+
+### Data cleaning
+
+The missing values are handled with median for the numeric columns and mode for the categorical.
+
+String values are standardized to avoid repeated values due to mismatch in low/upper case.
+
+The data types of some columns are adjusted/reinforced:\
+- Binary variables like `smoker` and `chronic_condition` are encoded as boolean rather than categorical since they have only two states.\
+- The rest of the categorical variables are converted to factors so R treats them as categorical rather than arbitrary strings.\
+- Numeric variables containing int are explicitly cast to integers as fractional values are meaningless in these cases.
+
+Three new variables were created to improve interpretability and capture non-linear patterns:\
+- `bmi_category` groups continuous BMI values into clinically established categories (underweight, normal, overweight, obese), making the relationship between body weight and insurance costs easier to interpret and visualise.\
+- `age_group` similarly discretises age into meaningful life stages (young adulthood, middle adulthood, late adulthood), since the relationship between age and health costs is unlikely to be perfectly linear and grouping helps reveal step-changes in risk.\
+- `risk_score` combines `prior_accidents` and `prior_claims` into a single composite variable representing a customer's overall claims history, under the assumption that both signals reflect the same underlying dimension of behavioural/health risk.
+
+### Analysis: stats and visualisation
+
+# 3. Result
+
+-   of the analysis
+
+# 4. Regression analysis
+
+-   of the regression
+
+# 5. Interpretation and conclusions
+
+To discuss the strengths, the weaknesses and limits - What factors have a clear correlation with costs - What is shown with the analysis - What does the model miss - What improvements can be made
+
+# 6. Limitations
+
+# 8. Self-reflection
+
+-   What do you think you did good
+-   What was most difficult
+-   What grade and motivation

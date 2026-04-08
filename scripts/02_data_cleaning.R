@@ -106,4 +106,4 @@ data_clean <- data_clean %>%
   # variable representing a customer's overall claims history, under the assumption 
   # that both signals reflect the same underlying dimension of behavioural/health risk.
 
-write_csv(data_clean, "data/data_clean.csv", col_names = TRUE)
+# write_csv(data_clean, "data/data_clean.csv", col_names = TRUE)
