@@ -35,8 +35,8 @@ print(checking_inconsistencies_data_clean)
 # Fix data types
 data_clean <- data_clean %>% 
   mutate(
-    smoker = if_else(smoker == "yes", 1, 0, missing = NA),
-    chronic_condition = if_else(chronic_condition == "yes", 1, 0, missing = NA),
+    smoker = as.factor(if_else(smoker == "yes", 1, 0, missing = NA)),
+    chronic_condition = as.factor(if_else(chronic_condition == "yes", 1, 0, missing = NA)),
     sex = as.factor(sex),
     region = as.factor(region),
     exercise_level = factor(exercise_level,
@@ -72,7 +72,9 @@ data_clean <- data_clean %>%
       age >= 18 ~ "young adulthood",
       .default = NA_character_
     ),
-    age_group = as.factor(age_group),
+    age_group = factor(age_group,
+                          levels = c("young adulthood", "middle adulthood", "late adulthood"),
+                          ordered = TRUE),
     .after = "age"
   ) %>% 
   mutate(
@@ -89,9 +91,20 @@ data_clean <- data_clean %>%
     .after = bmi
   ) %>% 
   mutate(
-    risk_score = prior_accidents + prior_claims,
-    .after = prior_claims
-  ) 
+    risk_score = prior_accidents + prior_claims
+  ) %>% 
+  mutate(
+    risk_group = case_when(
+    risk_score == 0 ~ "no risk",
+    risk_score == 1 ~ "low risk",
+    risk_score >= 2 ~ "high risk",
+    .default   = NA_character_
+  ),
+  risk_group = factor(risk_group,
+                        levels = c("no risk", "low risk", "high risk"),
+                        ordered = TRUE),
+  .after = prior_claims
+)
 
 # Three new variables were created to improve interpretability and capture 
 # non-linear patterns:
