@@ -49,39 +49,39 @@ numeric_stat_summary <- function(data, group, stat) {
     ungroup()
 }
 
-numeric_stat_summary(data_clean, smoker, charges)
+tbl_smoker <- numeric_stat_summary(data_clean, smoker, charges)
 # Smokers pay nearly double non-smokers, making smoking
 # the strongest differentiator of insurance costs in the dataset.
 
-numeric_stat_summary(data_clean, age_group, charges)
+tbl_age <- numeric_stat_summary(data_clean, age_group, charges)
 # Mean charges increase across life stages consistent with age-related 
 # health deterioration.
 
-numeric_stat_summary(data_clean, sex, charges)
+tbl_sex <- numeric_stat_summary(data_clean, sex, charges)
 # Mean charges are almost identical between females and males
 # suggesting sex has no meaningful influence on insurance costs.
 
-numeric_stat_summary(data_clean, region, charges)
+tbl_region <- numeric_stat_summary(data_clean, region, charges)
 # Regional differences are very low, indicating geography does not drive cost
 # variation.
 
-numeric_stat_summary(data_clean, bmi_category, charges)
+tbl_bmi_cat <- numeric_stat_summary(data_clean, bmi_category, charges)
 # Charges increase steadily from underweight to obese, suggesting a consistent
 # positive relationship between BMI and insurance costs.
 
-numeric_stat_summary(data_clean, chronic_condition, charges)
+tbl_chronic <- numeric_stat_summary(data_clean, chronic_condition, charges)
 # Customers with a chronic condition pay much more than those without,
 # making it the second strongest signal after smoking.
 
-numeric_stat_summary(data_clean, plan_type, charges)
+tbl_plan <- numeric_stat_summary(data_clean, plan_type, charges)
 # Charges increase from basic to premium, which likely reflects
 # that higher-risk customers self-select into more comprehensive plans.
 
-numeric_stat_summary(data_clean, exercise_level, charges)
+tbl_exercise <- numeric_stat_summary(data_clean, exercise_level, charges)
 # Mean charges decrease as exercise level increases, suggesting physical activity
 # is associated with lower insurance costs.
 
-numeric_stat_summary(data_clean, risk_group, charges)
+tbl_risk <- numeric_stat_summary(data_clean, risk_group, charges)
 # Higher risk scores are associated with higher charges, validating the composite
 # variable as a meaningful signal of overall claims risk.
 

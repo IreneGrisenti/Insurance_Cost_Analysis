@@ -20,7 +20,7 @@ The insurance company wants to better understand if pricing follows reasonable p
 ### Data understanding
 
 | Column | Description |
-|----|----|
+|------------------------------------|------------------------------------|
 | customer_id | the id for each policyholder |
 | age | the age of the policyholder in years |
 | sex | the gender of the policyholder |
@@ -68,9 +68,120 @@ Three new variables were created to improve interpretability and capture non-lin
 
 ### Analysis: stats and visualisation
 
+To explore the relationship between customer characteristics and insurance charges, summary statistics were computed for the target variable including mean, median, standard deviation, minimum and maximum. Group comparisons were conducted by calculating mean, median and standard deviation of charges across key categorical variables. Visualisations including violin plots, bar charts and scatterplots were created to examine charge distributions across groups and identify interaction effects between variables
+
 # 3. Result
 
--   of the analysis
+Insurance charges range from \$1204 to \$32.559 with a mean of \$10.060 and a median of \$9124. The distribution is right-skewed with **the majority of customers clustered around lower-to-mid cost values** and a **smaller group of high-cost customers** that pulls the mean upward. The high-cost tail suggests the presence of a subgroup driving large charges that will be further investigated to spot what characterizes these customers.
+
+The summary tables reveal clear variation in insurance charges across several groups:
+
+-   `smoker` status produces the largest difference in mean charges. Smokers pay nearly double non-smokers making it the most important variable to investigate further.
+
+-   Customers with a `chronic_condition` pay 52% more on average than those without, establishing it as the second strongest signal.
+
+-   `age_group` and `bmi_category` both show consistent patterns, where charges increase steadily as age and BMI rise.
+
+-   The `risk_score` composite variable shows a positive association with charges, validating the variable as a meaningful signal of claims history.
+
+-   `exercise_level` follows the opposite direction, with lower activity associated with higher charges.
+
+-   `plan_type` shows moderate differences as charges increase from basic plan to premium.
+
+-   `sex` and `region` show very low variation across groups, with mean differences of less than \$500, suggesting these variables are unlikely to contribute meaningfully to a regression model.
+
+Overall the descriptive analysis points to `smoker`, `chronic_condition`, `age` and `bmi` as the primary drivers of insurance cost variation and these will form the core predictors in the regression model in the following step.
+
+```{r}
+charges_distr
+```
+
+```{r}
+charges_stats
+```
+
+\-
+
+The table and plot show that smokers pay nearly double compared to non-smokers, with a median around \$16.000 compared to roughly \$8500 for non-smokers. This makes smoking one of the strongest variable to differenciate insurance costs.
+
+The plot shows also the distribution for the groups, with non-smokers concentrated at lower values, with a relatively uniform distribution and few outliers. Smokers shows a different distribution, with two peaks suggesting that there are two distinct subgroups withing the smokers.
+
+```{r}
+tbl_smoker
+charges_distrib_smoker_var
+```
+
+\-
+
+Customers with chronic conditions have a median charge approximately \$4000 higher than those without, making it the second strongest variable after `smoker` in differentiacion of charges.
+
+Both groups show a right skew distribution, with the non-chronic group concentrated at lower values with a long tail, indicating that most customer pay relatively little, but a few have very higher costs. The group with chronic conditions shows a more evenly spread distribution suggesting that higher costs are more consistent across the group.
+
+```{r}
+tbl_chronic
+charges_distr_chronic
+```
+
+\-
+
+Mean charges increase steadily from young adulthood to late adulthood. The overlapping error bars indicate substantial within-group variation, meaning age alone does not determine cost but the directional trend is clear and consistent.
+
+```{r}
+tbl_age
+charges_age_group
+```
+
+\-
+
+Charges rise steadily also with the increase of BMI group, from underweight to obese. As with age, bars overlap substantially, indicating that the difference between neighbouring categories is not clean-cut at the individual level, even though the overall trend is clear.
+
+```{r}
+tbl_bmi_cat
+charges_bmi_group
+```
+
+\-
+
+The distribution of charges per risk group showes that the higher risk scores are associated with higher charges. The high risk group shows both a higher median and a much wider interquartile range than no risk and low risk groups. This validates `risk_score` as a meaningful composite variable.
+
+```{r}
+tbl_risk
+charges_risk_score
+```
+
+\-
+
+The first summary table explores `plan_type` statistics and, as expected, charges increase from basic to standard to premium.
+
+The second table investigates `exercise_level`, showing that charges decrease as exercise level increases, suggesting physical activity is associated with lower insurance costs.
+
+```{r}
+tbl_plan
+tbl_exercise
+```
+
+Statistical summaries were created also for variables like `sex` and `region`. Mean charges are almost identical between females and males suggesting `sex` has low influence on insurance costs. Regional differences are also very low, indicating geography doesn not drive cost variation.
+
+```{r}
+tbl_sex
+tbl_region
+```
+
+\-
+
+The scatterplot examines whether the relationship between BMI and charges differs between smokers and non-smokers. The two regression lines reveal a clear interaction as the slope is considerably steeper for smokers. This means that as BMI increases, costs grow much faster for smokers than for non-smokers, suggesting that the two variables do not act independently but amplify each other's effect on charges.
+
+```{r}
+charges_bmi_smokers
+```
+
+\-
+
+This scatterplot examines whether the relationship between BMI and charges differs between people with chronic condition and people without. Unlike the previous plot, the two regression lines for chronic condition status run roughly parallel, this means chronic condition raises baseline costs but does not amplify the BMI effect.
+
+```{r}
+charges_chronic_bmi
+```
 
 # 4. Regression analysis
 
