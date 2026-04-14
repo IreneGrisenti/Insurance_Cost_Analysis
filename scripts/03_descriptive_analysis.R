@@ -222,15 +222,33 @@ charges_chronic_bmi
 # status run roughly parallel. This means chronic condition raises baseline 
 # costs but does not amplify the BMI effect.
 
+# 09 Chronic conditions amplify age effect
+charges_age_chronic <- data_clean %>%
+  ggplot(aes(x = age, y = charges, color = chronic_condition)) +
+  geom_point(alpha = 0.4) +
+  scale_color_manual(values = c("0" = "#8DA0CBFF", "1" = "#FFD92FFF")) +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme(legend.position = "top") +
+  labs(
+    title = "Age amplifies insurance charges more strongly for people with chronic conditions",
+    x ="Age",
+    y = "Charges",
+    color = "Chronic condition (0 = No, 1 = Yes)"
+  ) 
+charges_age_chronic
+# The two regression lines diverge clearly: customers with chronic conditions 
+# show a steeper positive slope compared to the other group.
+
 
 ## Summary
 # The summary tables reveal clear variation in insurance charges across several 
 # groups:
 #   - Smoker status produces the largest difference in mean charges. Smokers pay 
 # nearly double non-smokers making it the most important variable to investigate 
-# further. 
+# further. Smoker status influences also the relationship between age and charges.
 # - Customers with a chronic condition pay 52% more on average than those 
-# without, establishing it as the second strongest signal. 
+# without, establishing it as the second strongest signal. Chronic condition 
+# status influences also the relationship between BMI and charges.
 # - Age group and BMI category both show consistent patterns, where charges 
 # increase steadily as age and BMI rise. 
 # - Exercise level follows the opposite direction, with lower activity 
@@ -253,4 +271,4 @@ charges_chronic_bmi
 # ggsave("img/06_charges_risk_score.png", charges_risk_score, width = 7, height = 5)
 # ggsave("img/07_charges_bmi_smokers.png", charges_bmi_smokers, width = 7, height = 5)
 # ggsave("img/08_charges_chronic_bmi.png", charges_chronic_bmi, width = 7, height = 5)
-
+# ggsave("img/09_charges_age_chronic.png", charges_age_chronic, width = 7, height = 5)
