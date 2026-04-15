@@ -6,7 +6,7 @@ data_df <- read_csv("data/insurance_costs.csv")
 
 
 # Check size and structure
-View(data_df)
+# View(data_df)
 
 dim(data_df) # 1100 x 14
 

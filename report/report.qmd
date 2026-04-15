@@ -20,7 +20,7 @@ The insurance company wants to better understand if pricing follows reasonable p
 ### Data understanding
 
 | Column | Description |
-|-----------------------|-------------------------------------------------|
+|----|----|
 | customer_id | the id for each policyholder |
 | age | the age of the policyholder in years |
 | sex | the gender of the policyholder |
@@ -195,13 +195,17 @@ Model 4 included `plan_type` as the final main-effect predictor, reaching an exp
 
 **Model 5 was selected as final model.** In addition to all the variables from model 4, it incorporates two interaction terms: `smoker` x `bmi` and `chronic_condition` x `age`. These interactions were found during the descriptive analysis: plots comparing groups suggested that the effect of BMI on charges was amplified among smokers, and that the age-related increase in charges was steeper for customers with chronic conditions.
 
-**The final model achieves the best performance (75%)** and the **lowest residual error 2283**, although the incremental improvement is relatively small.
+**Model 5 was selected as the final model** on the basis of both statistical performance and interpretability. Compared to previous models, it achieves the **lowest residual standard error (2283)** and the **highest explained variance (75%)**.
+
+The model is quite complex and gains over Model 4 are modest, but each added element reduces prediction error and brings the model closer to capturing how risk factors realistically interact in an insurance context.
 
 Specifically, the model indicates that for each unit increase in BMI, smokers face an additional charge increase of approximately 187 on top of the baseline BMI effect of 128. For each additional year of age, customers with a chronic condition pay approximately 43 more on top of the baseline age effect of 59. These results suggest that risk factors do not act independently, their joint presence amplifies costs in a way that a purely additive model would underestimate.
 
-In the comparison of the models, **additional plots** were ceated to have visual proof of improvement from model 1 to 5.
+In the comparison of the models, **additional plots** were ceated to have **visual proof of improvement** from model 1 to 5.
 
-The first two plots together visually confirm the improvement already shown by the R² and residual values: each model does a better job of capturing the actual variation in charges. Model 5's plots show the best overall fit, justifying the final choice.
+The residual plot shows the development of residuals among the models. Model 1 shows the points form four distinct vertical lines because `smoker` and `chronic_condition` are both categorical variables, so with only those two predictors the model can only produce few distinct predicted values, one for each combination of categories. Every customer who shares the same profile gets the same prediction, regardless of their actual charges. This is a clear sign that the model is too simple. From Model 2 onward, the introduction of continuous variables like `age` and `bmi` breaks those columns apart into a cloud. Models 4 and 5 come closest to the roughly circular, symmetric cloud centered on zero which is the ideal shape for the residual plots. In all four plots there are a few outliers indicating that there are some customers whose charges the model struggles to predict accurately.
+
+The actual vs predicted plot provides a visual diagnostic of how the models fit. Most points are concentrated to the lower part of the diagonal, which means that most customers have relatively low charges. In Model 1, the same column pattern reappears as the model can only output a few predicted values, so points stack into vertical stripes. From Model 2 onwards the cloud aligns much more neatly along the diagonal. Models 4 and 5 show the tightest alignment, with the cloud narrowing around the line especially in the middle range of charges. Model 5's plots show the best overall fit, justifying the final choice.
 
 The Q-Q plot for model 5 shows that most of the data behaves normally and that only a smaller number of customers are poorly predicted, making this a usable model.
 
@@ -214,7 +218,8 @@ real_predicted_comparison
 ```
 
 ```{r}
-qq_plot_model_5
+qqnorm(resid(model_5))
+qqline(resid(model_5), col = "red")
 ```
 
 # 5. Interpretation and limitations
@@ -229,9 +234,9 @@ The results are consistent with what would be expected from a real scenario: cus
 
 **Limitations and improvements**
 
-The final model explains 75% of the variance in charges, meaning that approximately one quarter of the variation remains unaccounted for. This suggests that relevant variables are missing from the dataset. Collecting additional factors such as specific diagnoses or medical history, occupation or socioeconomic status could all contribute to increase the quality of the prediction of charges.
+The final model explains 75% of the variance in charges, meaning that 25% of the variation remains unaccounted for. This suggests that relevant variables are missing from the dataset. Collecting additional factors such as specific diagnoses or medical history, occupation or socioeconomic status could all contribute to increase the quality of the prediction of charges.
 
-Linear regression assumes that relationships between predictors and the outcome are linear, which may not hold across the full range of the data. It could be interesting to test polinomial terms in the linear regression or non linear models, like random forest.
+Linear regression assumes that relationships between predictors and the outcome are linear, which may not correspond to reality across the full range of the data. It would be interesting to try polinomial terms in the linear regression to capture non-linear patterns or testing non linear models, like random forest.
 
 The model was also built and evaluated on the same dataset without a formal train-test split, so the reported R² may slightly overestimate how well the model would perform on new, unseen data. Using cross-validation to evaluate model performance would provide a more honest estimate of how well the model generalizes beyond the current dataset.
 
