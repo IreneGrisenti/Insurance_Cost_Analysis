@@ -242,7 +242,7 @@ charges_age_chronic
 
 ## Summary
 # The summary tables reveal clear variation in insurance charges across several 
-# groups:
+# groups, highlighting relevand variables to further investigate:
 #   - Smoker status produces the largest difference in mean charges. Smokers pay 
 # nearly double non-smokers making it the most important variable to investigate 
 # further. Smoker status influences also the relationship between age and charges.

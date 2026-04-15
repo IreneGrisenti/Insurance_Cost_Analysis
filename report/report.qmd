@@ -20,7 +20,7 @@ The insurance company wants to better understand if pricing follows reasonable p
 ### Data understanding
 
 | Column | Description |
-|---------------------|---------------------------------------------------|
+|-----------------------|-------------------------------------------------|
 | customer_id | the id for each policyholder |
 | age | the age of the policyholder in years |
 | sex | the gender of the policyholder |
@@ -175,11 +175,65 @@ charges_age_chronic
 
 # 4. Regression analysis
 
--   of the regression
+The analysis was conducted by building a sequence of linear regression models of increasing complexity, progressively adding predictors to understand their individual and combined contributions to insurance charges.
+
+All variables tested and included in the models were selected based on evidence from the descriptive analysis phase: each showed a meaningful difference in average charges when comparing relevant subgroups.
+
+```{r}
+model_comparison
+```
+
+The initial model (model 0) included only the binary variable `smoker`, which alone explained 46% of the variance in charges. This confirmed smoking status as the single strongest predictor in the dataset, with smokers being charged on average approximately 7951 more than non-smokers.
+
+Model 1 includes `chronic_condition` as it was the second strongest predictor of insurance charges. This addition led to a substantial improvement in explanatory power (62%) and reduced residual error to 2827, confirming the importance of health status in pricing. This substantial improvement confirmed that health history carries significant explanatory power, with customers affected by a chronic condition paying on average around 4291 more than healthy customers.
+
+Model 2 incorporated `age` and `bmi` improving performance (70%), suggesting that demographic and physiological factors play an important role alongside behavioral and medical variables. Both variables showed the expected directional effects: each additional year of age was associated with an average increase of approximately 76 in charges and each additional BMI unit with an increase of approximately 165.
+
+`exercise_level` and `risk_score` were added to model 3. The model's explanatory power improved further to (73%), with `risk_score` showing a notable contribution: each unit increase was associated with an average charge increase of approximately 975.
+
+Model 4 included `plan_type` as the final main-effect predictor, reaching an explanatory power of 74%. This suggests that the variable captures limited variance beyond the other predictors already in the model.
+
+**Model 5 was selected as final model.** In addition to all the variables from model 4, it incorporates two interaction terms: `smoker` x `bmi` and `chronic_condition` x `age`. These interactions were found during the descriptive analysis: plots comparing groups suggested that the effect of BMI on charges was amplified among smokers, and that the age-related increase in charges was steeper for customers with chronic conditions.
+
+**The final model achieves the best performance (75%)** and the **lowest residual error 2283**, although the incremental improvement is relatively small.
+
+Specifically, the model indicates that for each unit increase in BMI, smokers face an additional charge increase of approximately 187 on top of the baseline BMI effect of 128. For each additional year of age, customers with a chronic condition pay approximately 43 more on top of the baseline age effect of 59. These results suggest that risk factors do not act independently, their joint presence amplifies costs in a way that a purely additive model would underestimate.
+
+In the comparison of the models, **additional plots** were ceated to have visual proof of improvement from model 1 to 5.
+
+The first two plots together visually confirm the improvement already shown by the R² and residual values: each model does a better job of capturing the actual variation in charges. Model 5's plots show the best overall fit, justifying the final choice.
+
+The Q-Q plot for model 5 shows that most of the data behaves normally and that only a smaller number of customers are poorly predicted, making this a usable model.
+
+```{r}
+residual_comparison
+```
+
+```{r}
+real_predicted_comparison
+```
+
+```{r}
+qq_plot_model_5
+```
 
 # 5. Interpretation and limitations
 
-To discuss the strengths, the weaknesses and limits - What factors have a clear correlation with costs - What is shown with the analysis - What does the model miss - What improvements can be made
+**Factors correlated with costs**
+
+Smoking status and chronic condition are the two strongest predictors of insurance charges. Smoking alone accounts for a substantial portion of the variance (46% in the baseline model) and the presence of a chronic condition adds significant explanatory power on top of it (62% in model 1). These variables do not act in isolation: the interaction terms included in the final model reveal that the cost penalty associated with a high BMI is meaningfully amplified among smokers and that the age-related increase in charges is steeper for customers with a chronic condition. Beyond these primary drivers, exercise level, risk score and plan type also show a measurable association with charges, contributing to a more complete picture of cost variation across customers.
+
+**Results**
+
+The results are consistent with what would be expected from a real scenario: customers who smoke, carry a chronic condition, are older, or have a higher BMI are all associated with higher charges. The diagnostic plots support this interpretation: the residuals are approximately normally distributed for the majority of observations and the predicted vs. actual charges plot shows that the model tracks the real values reasonably well across most of the data range. Some difficulty remains in predicting charges for high-cost customers, which is visible in the heavier tails of the Q-Q plot and the increased scatter at higher charge values, but the model performs reliably for the bulk of the observations.
+
+**Limitations and improvements**
+
+The final model explains 75% of the variance in charges, meaning that approximately one quarter of the variation remains unaccounted for. This suggests that relevant variables are missing from the dataset. Collecting additional factors such as specific diagnoses or medical history, occupation or socioeconomic status could all contribute to increase the quality of the prediction of charges.
+
+Linear regression assumes that relationships between predictors and the outcome are linear, which may not hold across the full range of the data. It could be interesting to test polinomial terms in the linear regression or non linear models, like random forest.
+
+The model was also built and evaluated on the same dataset without a formal train-test split, so the reported R² may slightly overestimate how well the model would perform on new, unseen data. Using cross-validation to evaluate model performance would provide a more honest estimate of how well the model generalizes beyond the current dataset.
 
 # 6. Self-reflection
 
