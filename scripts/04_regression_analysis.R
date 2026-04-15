@@ -6,9 +6,9 @@
 # age and bmi will also be included in a second step as they carry relevant 
 # information in deciding charges, they are continuous variables and will help 
 # the model with a more nuanced prediction. Plus, demographic and physiological 
-# factors are known toplay an important role in insurance charges.
+# factors are known to play an important role in insurance charges.
 # A third step will include exercise_levels, risk_score and plan_type as 
-# they also showed relevant influence a meaningful difference in average 
+# they also showed relevant influence in average 
 # charges when comparing relevant subgroups.
 # Finally, the descriptive analysis showed interesting synergies 
 # (smoker x bmi and chronic_condition x age). For this reason they will 
@@ -27,7 +27,7 @@ summary(model_0)
 # compared to non-smokers.  
 # The small p-value of the variable gives support to the 
 # hypothesis that the relationship between charges and smoker is 
-# statistically significan, meaning it is unlikely to be a result of random 
+# statistically significant, meaning it is unlikely to be a result of random 
 # chance. The large size of the coefficient suggests that this relationship 
 # is also practically relevant.
 
@@ -267,3 +267,50 @@ qq_plot_model_5
 # of the plot. This shows that the majority of the observations behaves 
 # normally, while a smaller number of customers are predicted poorly.
 # The model is still usable even if not perfect.
+
+
+## Summary
+# # Most important factors
+# Smoking status and chronic condition are the two strongest predictors of 
+# insurance charges. Smoking alone accounts for a substantial portion of 
+# the variance (46% in the baseline model) and the presence of a chronic 
+# condition adds significant explanatory power on top of it (62% in model 1). 
+# These variables do not act in isolation: the interaction terms included in 
+# the final model reveal that the cost penalty associated with a high BMI is 
+# meaningfully amplified among smokers and that the age-related increase in 
+# charges is steeper for customers with a chronic condition. Beyond these 
+# primary drivers, exercise level, risk score and plan type also show a 
+# measurable association with charges, contributing to a more complete 
+# picture of cost variation across customers.
+# 
+# Conclusion
+# Considering that the goal is to evaluate if a regression model could be used 
+# as support for future pricing of similar customers,I opted for Model 5 as final 
+# model because it is the model with the lowest prediction error which directly 
+# translates to better estimates for new customers. 
+#
+# # Results
+# The results are consistent with what would be expected from a real scenario: 
+# customers who smoke, carry a chronic condition, are older, or have a 
+# higher BMI are all associated with higher charges. The diagnostic plots 
+# support this interpretation: the residuals are approximately normally 
+# distributed for the majority of observations and the predicted vs. actual 
+# charges plot shows that the model tracks the real values reasonably well 
+# across most of the data range. Some difficulty remains in predicting 
+# charges for high-cost customers, which is visible in the heavier tails 
+# of the Q-Q plot and the increased scatter at higher charge values, 
+# but the model performs reliably for the bulk of the observations.
+# 
+# # Limitations 
+# The final model explains 75% of the variance in charges, meaning that 25% 
+#   of the variation remains unaccounted for. This suggests that relevant 
+# variables are missing from the dataset.
+# 
+# Linear regression assumes that relationships between predictors and the 
+# outcome are linear, which may not correspond to reality across the full 
+# range of the data.
+# 
+# The model was also built and evaluated on the same dataset without a 
+# formal train-test split, so the reported R² may slightly overestimate 
+# how well the model would perform on new, unseen data.
+

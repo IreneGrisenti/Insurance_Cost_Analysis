@@ -1,0 +1,267 @@
+---
+title: "report"
+format: html
+---
+
+```{r}
+library(tidyverse)
+data_df <- read_csv("../data/insurance_costs.csv")
+source("../scripts/02_data_cleaning.R")
+source("../scripts/03_descriptive_analysis.R")
+source("../scripts/04_regression_analysis.R")
+```
+
+# 1. Introduction / goal
+
+The insurance company wants to better understand if pricing follows reasonable patterns and what are the factors that influence prices the most. In addition, they want to know if a regression model can be used to support future pricing of similar customers.
+
+# 2. Method
+
+### Data understanding
+
+| Column | Description |
+|---------------------------|---------------------------------------------|
+| customer_id | the id for each policyholder |
+| age | the age of the policyholder in years |
+| sex | the gender of the policyholder |
+| region | the geographical region where the policyholder lives |
+| bmi | body mass index of the policyholder |
+| children | the total number of children the policyholder has |
+| smoker | indicates whether the policyholder is a smoker or non-smoker |
+| chronic_condition | whether the policyholder has any diagnosed chronic illnesses |
+| exercise_level | self-reported level of physical activity |
+| plan_type | the type of insurance plan chosen |
+| prior_accidents | number of prior accidents involving the policyholder |
+| prior_claims | number of insurance claims made by the policyholder before |
+| annual_checkups | whether the policyholder has undergone regular health checkups |
+| charges | the total cost charged for insurance |
+
+```{r}
+glimpse(data_df)
+```
+
+```{r}
+missing_summary
+```
+
+```{r}
+checking_inconsistencies
+```
+
+Upon checking string values, there are inconsistencies in columns like `region`, `smoker` and `plan_type`: values are repeated due to mismatch in low/upper case.
+
+### Data cleaning
+
+The missing values are handled with median for the numeric columns and mode for the categorical.
+
+String values are standardized to avoid repeated values due to mismatch in low/upper case.
+
+The data types of some columns are adjusted/reinforced:\
+- Binary variables like `smoker` and `chronic_condition` are encoded as boolean rather than categorical since they have only two states.\
+- The rest of the categorical variables are converted to factors so R treats them as categorical rather than arbitrary strings.\
+- Numeric variables containing int are explicitly cast to integers as fractional values are meaningless in these cases.
+
+Three new variables were created to improve the analysis:\
+- `bmi_category` groups continuous BMI values into clinically established categories (underweight, normal, overweight, obese), making the relationship between body weight and insurance costs easier to interpret and visualise.\
+- `age_group` similarly arranges age into meaningful life stages (young adulthood, middle adulthood, late adulthood) where grouping helps reveal step-changes in risk.\
+- `risk_score` combines `prior_accidents` and `prior_claims` into a single composite variable representing a customer's overall claims history, under the assumption that both signals reflect the same underlying dimension of behavioural/health risk.
+
+### Analysis: stats and visualisation
+
+To explore the relationship between customer characteristics and insurance charges, summary statistics were computed for the target variable including mean, median, standard deviation, minimum and maximum. Group comparisons were conducted by calculating mean, median and standard deviation of charges across key categorical variables. Visualisations including violin plots, bar charts and scatterplots were created to examine charge distributions across groups and identify interaction effects between variables
+
+# 3. Result
+
+Insurance charges range from 1204 to 32.559 with a mean of 10.060 and a median of 9124. The distribution is right-skewed with **the majority of customers clustered around lower-to-mid cost values** and a **smaller group of high-cost customers** that pulls the mean upward. The high-cost tail suggests the presence of a subgroup driving large charges.
+
+The summary tables reveal clear variation in insurance charges across several groups:
+
+-   `smoker` status produces the largest difference in mean charges. Smokers pay nearly double non-smokers, making it the most important variable to investigate further. Smoker status amplifies also the effect of BMI on charges.
+
+-   Customers with a `chronic_condition` pay 52% more on average than those without, establishing it as the second strongest signal. Having a chronic condition amplifies also the effect that age increase has on charges.
+
+-   `age_group` and `bmi_category` both show consistent patterns, where charges increase steadily as age and BMI rise.
+
+-   The `risk_score` composite variable shows a positive association with charges, validating the variable as a meaningful signal of claims history.
+
+-   `exercise_level` follows the opposite direction, with lower activity associated with higher charges.
+
+-   `plan_type` shows moderate differences as charges increase from basic plan to premium.
+
+-   `sex` and `region` show very low variation across groups suggesting these variables are unlikely to contribute meaningfully to a regression model.
+
+Overall the descriptive analysis points to `smoker`, `chronic_condition`, `age` and `bmi` as the primary drivers of insurance cost variation and these will form the core predictors in the regression model in the following step.
+
+```{r}
+charges_distr
+```
+
+```{r}
+charges_stats
+```
+
+The table and plot show that smokers pay nearly double compared to non-smokers, with a median around 16.000 compared to roughly 8500 for non-smokers. This makes `smoker` one of the strongest variable to differentiate insurance costs.
+
+The plot shows also the distribution for the groups, with non-smokers concentrated at lower values, with a relatively uniform distribution and few outliers. Smokers shows a different distribution, with two peaks suggesting that there are two distinct subgroups withing the smokers.
+
+```{r}
+tbl_smoker
+charges_distrib_smoker_var
+```
+
+Customers with chronic conditions have a median charge approximately 4000 higher than those without, making it the second strongest variable after `smoker` in differentiation of charges.
+
+Both groups show a right skew distribution, with the non-chronic group concentrated at lower values with a long tail, indicating that most customer pay lower prices, but a few have very higher costs. The group with chronic conditions shows a more evenly spread distribution suggesting that higher costs are more consistent across the group.
+
+```{r}
+tbl_chronic
+charges_distr_chronic
+```
+
+Mean charges increase steadily from young adulthood to late adulthood. The overlapping error bars indicate substantial within-group variation, meaning age alone does not determine cost but the directional trend is clear and consistent.
+
+```{r}
+tbl_age
+charges_age_group
+```
+
+Charges rise steadily also with the increase of BMI group, from underweight to obese. As with age, bars overlap substantially, indicating that the difference between neighbouring categories is not clean-cut at the individual level, even though the overall trend is clear.
+
+```{r}
+tbl_bmi_cat
+charges_bmi_group
+```
+
+The distribution of charges per `risk_group` shows that the higher risk scores are associated with higher charges. The high risk group shows both a higher median and a much wider interquartile range than no risk and low risk groups. This validates `risk_score` as a meaningful composite variable.
+
+```{r}
+tbl_risk
+charges_risk_score
+```
+
+The first summary table explores `plan_type` statistics and, as expected, charges increase from basic to standard to premium.
+
+The second table investigates `exercise_level`, showing that charges decrease as exercise level increases, suggesting physical activity is associated with lower insurance costs.
+
+```{r}
+tbl_plan
+tbl_exercise
+```
+
+Statistical summaries were created also for variables like `sex` and `region`. Mean charges are very similar between females and males suggesting `sex` has low influence on insurance costs. Regional differences are also very low, indicating geography does not drive cost variation.
+
+```{r}
+tbl_sex
+tbl_region
+```
+
+The following plot examines whether the relationship between `bmi` and `charges` differs between smokers and non-smokers. The two regression lines reveal a clear interaction as the slope is steeper for smokers. This means that as BMI increases, costs grow much faster for smokers than for non-smokers, suggesting that the two variables do not act independently but amplify each other's effect on charges.
+
+```{r}
+charges_bmi_smokers
+```
+
+This second scatter plot examines whether the relationship between `bmi` and `charges` differs between people with chronic condition and people without. Unlike the previous plot, the two regression lines for chronic condition status run roughly parallel, this means chronic condition raises baseline costs but does not amplify the BMI effect.
+
+```{r}
+charges_chronic_bmi
+```
+
+This last scatter plot examines whether the relationship between `age` and `charges` differs between customers with and without chronic conditions. The two regression lines reveal a clear interaction as the slope gets steeper for customers with chronic conditions. This indicates that as age increases, costs grow faster for customers affected by chronic conditions.
+
+```{r}
+charges_age_chronic
+```
+
+# 4. Regression analysis
+
+The analysis was conducted by building a sequence of linear regression models of increasing complexity, progressively adding predictors to understand their individual and combined contributions to insurance charges.
+
+All variables tested and included in the models were selected based on evidence from the descriptive analysis phase: each showed a meaningful difference in average charges when comparing relevant subgroups.
+
+```{r}
+model_comparison
+```
+
+The initial model (**Model 0**) included only the binary variable `smoker`, which alone explained 46% of the variance in charges. This confirmed smoking status as the single strongest predictor in the dataset, with smokers being charged on average approximately 7951 more than non-smokers.
+
+**Model 1** includes `chronic_condition` as it was the second strongest predictor of insurance charges. This addition led to a substantial improvement in explanatory power (62%) and reduced residual error to 2827, confirming the importance of health status in pricing. This substantial improvement confirmed that health history carries significant explanatory power, with customers affected by a chronic condition paying on average around 4291 more than healthy customers.
+
+**Model 2** incorporated `age` and `bmi` improving performance (70%), suggesting that demographic and physiological factors play an important role alongside behavioral and medical variables. Both variables showed the expected directional effects: each additional year of age was associated with an average increase of approximately 76 in charges and each additional BMI unit with an increase of approximately 165.
+
+`exercise_level` and `risk_score` were added to **Model 3**. The model's explanatory power improved further to (73%), with `risk_score` showing a notable contribution: each unit increase was associated with an average charge increase of approximately 975.
+
+**Model 4** included `plan_type` reaching an explanatory power of 74%. This suggests that the variable captures limited variance beyond the other predictors already in the model.
+
+**Model 5**, in addition to all the variables from model 4, it incorporates two interaction terms: `smoker` x `bmi` and `chronic_condition` x `age`. These interactions were found during the descriptive analysis: plots comparing groups suggested that the effect of BMI on charges was amplified among smokers, and that the age-related increase in charges was steeper for customers with chronic conditions.
+
+The model is quite complex and gains over the previous version are modest, but it achieves the **lowest residual standard error (2283)** and the **highest explained variance (75%)**, bringing the model closer to capturing how risk factors realistically interact in an insurance context. Specifically, the model indicates that for each unit increase in BMI, smokers face an additional charge increase of approximately 187 on top of the baseline BMI effect of 128. For each additional year of age, customers with a chronic condition pay approximately 43 more on top of the baseline age effect of 59.
+
+**Diagnostics**
+
+In the comparison of the models, **additional plots** were created to have **visual proof of improvement** from model 1 to 5.
+
+The residual plot shows the development of residuals among the models. Model 1 shows the points form four distinct vertical lines because `smoker` and `chronic_condition` are booleans, so with only those two predictors the model can produce 4 distinct predicted values, one for each combination of values. Every customer who shares the same profile gets the same prediction, regardless of their actual charges. This is a clear sign that the model is too simple.
+
+From Model 2 onward, the introduction of continuous variables like `age` and `bmi` breaks those columns apart into a cloud. Models 4 and 5 come closest to the roughly circular, symmetric cloud centered on zero, which is the ideal shape for the residual plots. In all four plots there are a few outliers indicating that there are some customers whose charges the model struggles to predict accurately.
+
+```{r}
+residual_comparison
+```
+
+The actual vs predicted plot provides a visual diagnostic of how the models fit. In Model 1, the same column pattern reappears as the model can only output a few predicted values, so points stack into vertical stripes.
+
+From Model 2 onwards the cloud aligns much more neatly along the diagonal. Models 4 and 5 show the tightest alignment, with the cloud narrowing around the line especially in the middle range of charges. From model 2 to 5 it is visible how points are concentrated to the lower part of the diagonal, which means that most customers have relatively low charges. While the top part of the data is slightly more scattered, indicating that the model has more difficulties guessing the exact charges for higher cases.
+
+Model 5's plots show the best overall fit, justifying the final choice.
+
+```{r}
+real_predicted_comparison
+```
+
+The Q-Q plot for model 5 shows that most of the data behaves normally, laying on the red line, while the tails show a certain deviation, pointing out that a smaller number of customers are poorly predicted.
+
+```{r}
+qqnorm(resid(model_5))
+qqline(resid(model_5), col = "red")
+```
+
+**Conclusion**
+
+In short, the exercise requires the answer to three questions:
+
+-   understand if pricing follows reasonable patterns,
+
+-   which factors drive costs the most,
+
+-   if a regression model could be used as support for future pricing of similar customers.
+
+I recognize that Model 3 - 4 could be more suitable for the first two questions, as the models are less complicated and easier to explain. But considering the last question, I opted for **Model 5 as final model**, because it is the model with the lowest prediction error which directly translates to better estimates for new customers.
+
+# 5. Interpretation and conclusions
+
+**Factors correlated with costs**
+
+The analysis suggests that behavioral and health-related factors drive costs more clearly, while demographic variables like age and BMI play an important supporting role. Smoking alone accounts for a substantial portion of the variance (46% in the baseline model) and the presence of a chronic condition adds significant explanatory power on top of it (62% in model 1). These variables do not act in isolation: the interaction terms included in the final model reveal that the cost penalty associated with a high BMI is meaningfully amplified among smokers and that the age-related increase in charges is steeper for customers with a chronic condition. Beyond these primary drivers, exercise level, risk score and plan type also show a measurable association with charges, contributing to a more complete picture of cost variation across customers.
+
+**Results**
+
+The analysis shows that insurance pricing in this dataset follows patterns that are consistent with what would be expected from a real scenario: customers who smoke, carry a chronic condition, are older, or have a higher BMI are all associated with higher charges. The diagnostic plots support this interpretation: the residuals are approximately normally distributed for the majority of observations and the predicted vs. actual charges plot shows that the model tracks the real values reasonably well across most of the data range. Some difficulty remains in predicting charges for high-cost customers, which is visible in the heavier tails of the Q-Q plot and the increased scatter at higher charge values, but the model performs reliably for the bulk of the observations.
+
+Overall, the results suggest that pricing does follow reasonable patterns and that a linear regression model can serve as a useful support tool for future pricing decisions, particularly for customers who fall within the typical range of the observed data.
+
+**Limitations and improvements**
+
+The final model explains 75% of the variance in charges, meaning that 25% of the variation remains unaccounted for. This suggests that relevant variables are missing from the dataset. Collecting additional factors such as specific diagnoses or medical history, occupation or socioeconomic status could all contribute to increase the quality of the prediction of charges.
+
+Linear regression assumes that relationships between predictors and the outcome are linear, which may not correspond to reality across the full range of the data. It would be interesting to try polynomial terms in the linear regression to capture non-linear patterns or testing non linear models, like random forest.
+
+The model was also built and evaluated on the same dataset without a formal train-test split, so the reported R² may slightly overestimate how well the model would perform on new, unseen data. Using cross-validation to evaluate model performance would provide a more honest estimate of how well the model generalizes beyond the current dataset.
+
+# 6. Self-reflection
+
+I think this project is well structured and covers the full pipeline from data understanding and cleaning through descriptive analysis, regression modeling and interpretation. I chose to work in modules (the scripts) and to collect the results in a comprehensive long report (long_report.qmd). This document has then been compressed in a pdf version (short_report.pdf) that summarizes the key findings of the full analysis. I made an effort to be thorough and look at the data from a few different angles. What I’m most proud of is the descriptive analysis phase where some really interesting connections emerged that made the rest of the analysis much stronger.
+
+The most challenging part of the project was describing the actual meaning behind the visual diagnostics of the models and the reasoning behind model selection. I find it difficult to find a balanced model complexity without falling into wanting to maximize R². In this case I landed in a decision considering the context and the assignment, but it required some thinking.
+
+Regarding the grade, I believe the work meets the requirements for VG. At the G level, I completed all required components: data understanding and description (script 01), cleaning and preparation (script 02), descriptive analysis (script 03), regression analysis (script 04), interpretation and conclusions (long_report.qmd) and self-reflection (long_report.qmd). At the VG level, I compared five model specifications with motivated justifications for each step (script 04), discussed model fit and evaluation using multiple diagnostic tools (script 04), reasoned about the model's strengths, weaknesses and limitations and reflected on concrete improvements that could be made to the analysis (long_report.qmd).
