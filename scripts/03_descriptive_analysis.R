@@ -52,39 +52,47 @@ numeric_stat_summary <- function(data, group, stat) {
 tbl_smoker <- numeric_stat_summary(data_clean, smoker, charges)
 # Smokers pay nearly double non-smokers, making smoking
 # the strongest differentiator of insurance costs in the dataset.
+tbl_smoker
 
 tbl_age <- numeric_stat_summary(data_clean, age_group, charges)
 # Mean charges increase across life stages consistent with age-related 
 # health deterioration.
+tbl_age
 
 tbl_sex <- numeric_stat_summary(data_clean, sex, charges)
 # Mean charges are almost identical between females and males
 # suggesting sex has no meaningful influence on insurance costs.
+tbl_sex
 
 tbl_region <- numeric_stat_summary(data_clean, region, charges)
 # Regional differences are very low, indicating geography does not drive cost
 # variation.
+tbl_region
 
 tbl_bmi_cat <- numeric_stat_summary(data_clean, bmi_category, charges)
 # Charges increase steadily from underweight to obese, suggesting a consistent
 # positive relationship between BMI and insurance costs.
+tbl_bmi_cat
 
 tbl_chronic <- numeric_stat_summary(data_clean, chronic_condition, charges)
 # Customers with a chronic condition pay much more than those without,
 # making it the second strongest signal after smoking.
+tbl_chronic
 
 tbl_plan <- numeric_stat_summary(data_clean, plan_type, charges)
 # Charges increase from basic to premium, which likely reflects
 # that higher-risk customers self-select into more comprehensive plans.
+tbl_plan
 
 tbl_exercise <- numeric_stat_summary(data_clean, exercise_level, charges)
 # Mean charges decrease as exercise level increases, suggesting physical activity
 # is associated with lower insurance costs.
+tbl_exercise
 
 tbl_risk <- numeric_stat_summary(data_clean, risk_group, charges)
 # Higher risk scores are associated with higher charges, validating the composite
 # variable as a meaningful signal of overall claims risk.
-
+tbl_risk
 
 
 ### 3 Create plots + interpretation

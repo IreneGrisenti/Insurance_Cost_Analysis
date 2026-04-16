@@ -1,18 +1,6 @@
 # Data cleaning
 data_clean <- data_df
 
-# Handle missing values
-most_frequent_exercise_level <- names(sort(table(data_clean$exercise_level), decreasing = TRUE))[1]
-
-data_clean <- data_clean %>% 
-  mutate(
-    bmi = replace_na(bmi, median(bmi, na.rm = TRUE)),
-    annual_checkups = replace_na(annual_checkups, median(annual_checkups, na.rm = TRUE)),
-    exercise_level = replace_na(exercise_level, most_frequent_exercise_level)
-  )
-
-colSums(is.na(data_clean))
-
 # Clean categorical variables
 data_clean <- data_clean %>% 
   mutate(
@@ -31,6 +19,18 @@ checking_inconsistencies_data_clean <- cat_cols %>%
   map(~ sort(unique(data_clean[[.x]])))
 
 print(checking_inconsistencies_data_clean)
+
+# Handle missing values
+most_frequent_exercise_level <- names(sort(table(data_clean$exercise_level), decreasing = TRUE))[1]
+
+data_clean <- data_clean %>% 
+  mutate(
+    bmi = replace_na(bmi, median(bmi, na.rm = TRUE)),
+    annual_checkups = replace_na(annual_checkups, median(annual_checkups, na.rm = TRUE)),
+    exercise_level = replace_na(exercise_level, most_frequent_exercise_level)
+  )
+
+colSums(is.na(data_clean))
 
 # Fix data types
 data_clean <- data_clean %>% 
@@ -51,7 +51,6 @@ data_clean <- data_clean %>%
     prior_accidents = as.integer(prior_accidents),
     prior_claims = as.integer(prior_claims)
   )
-
 data_clean
 
 # Binary variables like smoker and chronic_condition are encoded as booleans

@@ -20,7 +20,7 @@ The insurance company wants to better understand if pricing follows reasonable p
 ### Data understanding
 
 | Column | Description |
-|---------------------------|---------------------------------------------|
+|----|----|
 | customer_id | the id for each policyholder |
 | age | the age of the policyholder in years |
 | sex | the gender of the policyholder |
