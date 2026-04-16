@@ -4,25 +4,29 @@ This project analyzes factors influencing insurance costs and builds a regressio
 
 ## How to open
 
-1. Clone or download the repository.  
-2. Open `report.Rmd` in **RStudio**.  
-3. Alternatively, run the individual scripts in the `scripts/` folder sequentially.
+1.  Clone or download the repository:
 
-## How to run  
-Run the scripts in order:  
-- `01_data_understanding.R`  
-- `02_data_cleaning.R`  
-- `03_descriptive_analysis.R`  
-- `04_regression_analysis.R`  
+    `git clone https://github.com/IreneGrisenti/Insurance_Cost_Analysis/tree/main`
 
-Open `report.Rmd` to view the combined analysis and results.
+2.  Open `Insurance_Cost_Analysis.Rproj` in **RStudio**
 
-All figures and tables are saved in the `output/` folder.
+## How to run
 
-## Required Packages  
+1.  Find `run_scripts.R` in the root folder and open it
+2.  Run the whole script: it will automatically run all the files in the `scripts/` folder
 
-The analysis uses the following R packages:  
-- `tidyverse`  
-- `ggplot2`  
-- `dplyr`  
+## See the results 
 
+In the `report/` folder you can:
+
+1.  Open `short_report.pdf` for a short swedish version of the report.
+2.  Open `long_report.Rmd` to view a longer and interactive version of the analysis combined with the results.\
+    (The visual mode gave some output issues, but running all the code block in source mode worked without problems)
+
+## Required Packages
+
+-   `tidyverse`
+
+-   `ggplot2`
+
+-   `dplyr`
