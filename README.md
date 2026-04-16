@@ -1,6 +1,6 @@
 # Insurance Cost Analysis
 
-This project analyzes factors influencing insurance costs and builds a regression model in R.
+This project analyzes factors influencing insurance costs and builds regression models in R.
 
 ## How to open
 
@@ -12,8 +12,8 @@ This project analyzes factors influencing insurance costs and builds a regressio
 
 ## How to run
 
-1.  Find `run_scripts.R` in the root folder and open it
-2.  Run the whole script: it will automatically run all the files in the `scripts/` folder
+1.  Find `run_scripts.R` in the root folder and open it.
+2.  Run the whole script: it will automatically run all the files in the `scripts/` folder.
 
 ## See the results 
 
@@ -21,7 +21,7 @@ In the `report/` folder you can:
 
 1.  Open `short_report.pdf` for a short swedish version of the report.
 2.  Open `long_report.Rmd` to view a longer and interactive version of the analysis combined with the results.\
-    (The visual mode gave some output issues, but running all the code block in source mode worked without problems)
+    (The visual mode gave some output issues, but running all the code blocks in source mode worked without problems).
 
 ## Required Packages
 
