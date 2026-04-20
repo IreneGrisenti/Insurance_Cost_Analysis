@@ -15,7 +15,7 @@ This project analyzes factors influencing insurance costs and builds regression 
 1.  Find `run_scripts.R` in the root folder and open it.
 2.  Run the whole script: it will automatically run all the files in the `scripts/` folder.
 
-## See the results 
+## See the results
 
 In the `report/` folder you can:
 

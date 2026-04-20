@@ -65,18 +65,10 @@ checking_inconsistencies <- cat_cols %>%
   set_names() %>% # there is no argument, so it uses the vector's values as names
   map(~ sort(unique(data_df[[.x]])))
 
-print(checking_inconsistencies) # values in region, smoker, plan_type are repeated due to mismatch in low/upper case
+print(checking_inconsistencies) 
+# values in region, smoker, plan_type are repeated due to mismatch 
+# in low/upper case
 
 
-# Duplicates in the customer id?
+# Duplicates in the customer id? No
 sum(duplicated(data_df$customer_id))
-
-
-
-
-
-
-
-
-
-

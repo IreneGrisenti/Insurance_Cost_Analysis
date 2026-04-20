@@ -38,9 +38,6 @@ summary(model_0)
 # The residual standard error for this base model is 3373.
 
 
-summary(data_clean)
-
-
 model_1 <- lm(
   charges ~ smoker + chronic_condition, data = data_clean)
 
@@ -313,4 +310,3 @@ qq_plot_model_5
 # The model was also built and evaluated on the same dataset without a 
 # formal train-test split, so the reported R² may slightly overestimate 
 # how well the model would perform on new, unseen data.
-

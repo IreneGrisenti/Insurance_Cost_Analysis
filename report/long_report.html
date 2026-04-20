@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>report</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="long_report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="long_report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="long_report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="long_report_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="long_report_files/libs/quarto-html/popper.min.js"></script>
+<script src="long_report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="long_report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="long_report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="long_report_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="long_report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="long_report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="long_report_files/libs/bootstrap/bootstrap-4f7cc8e85d405560d33c915fba59fd83.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.0     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.2     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>data_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../data/insurance_costs.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 1100 Columns: 14
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (7): customer_id, sex, region, smoker, chronic_condition, exercise_level...
+dbl (7): age, bmi, children, prior_accidents, prior_claims, annual_checkups,...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../scripts/02_data_cleaning.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$sex
+[1] "female" "male"  
+
+$region
+[1] "east"  "north" "south" "west" 
+
+$smoker
+[1] "no"  "yes"
+
+$chronic_condition
+[1] "no"  "yes"
+
+$exercise_level
+[1] "high"   "low"    "medium"
+
+$plan_type
+[1] "basic"    "premium"  "standard"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../scripts/03_descriptive_analysis.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+    mean median    sd   min    max
+   &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;
+1 10060.  9124. 4574. 1204. 32559.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../scripts/04_regression_analysis.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="introduction-goal" class="level1">
+<h1>1. Introduction / goal</h1>
+<p>The insurance company wants to better understand if pricing follows reasonable patterns and what are the factors that influence prices the most. In addition, they want to know if a regression model can be used to support future pricing of similar customers.</p>
+</section>
+<section id="method" class="level1">
+<h1>2. Method</h1>
+<section id="data-understanding" class="level3">
+<h3 class="anchored" data-anchor-id="data-understanding">Data understanding</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>customer_id</td>
+<td>the id for each policyholder</td>
+</tr>
+<tr class="even">
+<td>age</td>
+<td>the age of the policyholder in years</td>
+</tr>
+<tr class="odd">
+<td>sex</td>
+<td>the gender of the policyholder</td>
+</tr>
+<tr class="even">
+<td>region</td>
+<td>the geographical region where the policyholder lives</td>
+</tr>
+<tr class="odd">
+<td>bmi</td>
+<td>body mass index of the policyholder</td>
+</tr>
+<tr class="even">
+<td>children</td>
+<td>the total number of children the policyholder has</td>
+</tr>
+<tr class="odd">
+<td>smoker</td>
+<td>indicates whether the policyholder is a smoker or non-smoker</td>
+</tr>
+<tr class="even">
+<td>chronic_condition</td>
+<td>whether the policyholder has any diagnosed chronic illnesses</td>
+</tr>
+<tr class="odd">
+<td>exercise_level</td>
+<td>self-reported level of physical activity</td>
+</tr>
+<tr class="even">
+<td>plan_type</td>
+<td>the type of insurance plan chosen</td>
+</tr>
+<tr class="odd">
+<td>prior_accidents</td>
+<td>number of prior accidents involving the policyholder</td>
+</tr>
+<tr class="even">
+<td>prior_claims</td>
+<td>number of insurance claims made by the policyholder before</td>
+</tr>
+<tr class="odd">
+<td>annual_checkups</td>
+<td>whether the policyholder has undergone regular health checkups</td>
+</tr>
+<tr class="even">
+<td>charges</td>
+<td>the total cost charged for insurance</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(data_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,100
+Columns: 14
+$ customer_id       &lt;chr&gt; "C100000", "C100001", "C100002", "C100003", "C100004…
+$ age               &lt;dbl&gt; 48, 40, 50, 62, 39, 39, 63, 52, 36, 49, 36, 36, 45, …
+$ sex               &lt;chr&gt; "female", "male", "female", "male", "female", "femal…
+$ region            &lt;chr&gt; "east", "west", "south", "north", "east", "west", "e…
+$ bmi               &lt;dbl&gt; 24.8, 29.5, 18.3, 25.5, 27.3, 23.3, 23.9, 24.8, 28.6…
+$ children          &lt;dbl&gt; 0, 1, 2, 5, 2, 4, 3, 2, 0, 2, 2, 2, 1, 1, 1, 1, 0, 3…
+$ smoker            &lt;chr&gt; "no", "no", "no", "yes", "no", "no", "no", "no", "no…
+$ chronic_condition &lt;chr&gt; "no", "no", "no", "no", "no", "no", "no", "no", "yes…
+$ exercise_level    &lt;chr&gt; "high", "medium", "high", "medium", "medium", "high"…
+$ plan_type         &lt;chr&gt; "basic", "basic", "standard", "basic", "basic", "sta…
+$ prior_accidents   &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0…
+$ prior_claims      &lt;dbl&gt; 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 3, 0, 0, 0…
+$ annual_checkups   &lt;dbl&gt; 1, 4, 3, NA, 0, 2, 1, 2, 3, 2, 3, 3, 4, 4, 2, 1, 2, …
+$ charges           &lt;dbl&gt; 6439.10, 8274.06, 5190.99, 14500.35, 6534.40, 8026.3…</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>missing_summary <span class="ot">&lt;-</span> data_df <span class="sc">%&gt;%</span> </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.)))) <span class="sc">%&gt;%</span> </span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"variable"</span>, <span class="at">values_to =</span> <span class="st">"n_missing"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pct_missing =</span> <span class="fu">round</span>(n_missing <span class="sc">/</span> <span class="fu">nrow</span>(data_df) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n_missing <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(missing_summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  variable        n_missing pct_missing
+  &lt;chr&gt;               &lt;int&gt;       &lt;dbl&gt;
+1 bmi                    28         2.5
+2 exercise_level         22         2  
+3 annual_checkups        20         1.8</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>cat_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"sex"</span>, <span class="st">"region"</span>, <span class="st">"smoker"</span>, <span class="st">"chronic_condition"</span>,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>              <span class="st">"exercise_level"</span>, <span class="st">"plan_type"</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>checking_inconsistencies <span class="ot">&lt;-</span> cat_cols <span class="sc">%&gt;%</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_names</span>() <span class="sc">%&gt;%</span> <span class="co"># there is no argument, so it uses the vector's values as names</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="sc">~</span> <span class="fu">sort</span>(<span class="fu">unique</span>(data_df[[.x]])))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(checking_inconsistencies)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$sex
+[1] "female" "male"  
+
+$region
+[1] "east"  "north" "North" "south" "South" "west" 
+
+$smoker
+[1] "no"  "yes" "Yes"
+
+$chronic_condition
+[1] "no"  "yes"
+
+$exercise_level
+[1] "high"   "low"    "medium"
+
+$plan_type
+[1] "basic"    "premium"  "Premium"  "standard" "Standard"</code></pre>
+</div>
+</div>
+<p>Upon checking string values, there are inconsistencies in columns like <code>region</code>, <code>smoker</code> and <code>plan_type</code>: values are repeated due to mismatch in low/upper case.</p>
+</section>
+<section id="data-cleaning" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning">Data cleaning</h3>
+<p>The missing values are handled with median for the numeric columns and mode for the categorical.</p>
+<p>String values are standardized to avoid repeated values due to mismatch in low/upper case.</p>
+<p>The data types of some columns are adjusted/reinforced:<br>
+- Binary variables like <code>smoker</code> and <code>chronic_condition</code> are encoded as boolean rather than categorical since they have only two states.<br>
+- The rest of the categorical variables are converted to factors so R treats them as categorical rather than arbitrary strings.<br>
+- Numeric variables containing int are explicitly cast to integers as fractional values are meaningless in these cases.</p>
+<p>Three new variables were created to improve the analysis:<br>
+- <code>bmi_category</code> groups continuous BMI values into clinically established categories (underweight, normal, overweight, obese), making the relationship between body weight and insurance costs easier to interpret and visualize.<br>
+- <code>age_group</code> similarly arranges age into meaningful life stages (young adulthood, middle adulthood, late adulthood) where grouping helps reveal step-changes in risk.<br>
+- <code>risk_score</code> combines <code>prior_accidents</code> and <code>prior_claims</code> into a single composite variable representing a customer’s overall claims history, under the assumption that both signals reflect the same underlying dimension of behavioral/health risk.</p>
+</section>
+<section id="analysis-stats-and-visualization" class="level3">
+<h3 class="anchored" data-anchor-id="analysis-stats-and-visualization">Analysis: stats and visualization</h3>
+<p>To explore the relationship between customer characteristics and insurance charges, summary statistics were computed for the target variable including mean, median, standard deviation, minimum and maximum. Group comparisons were conducted by calculating mean, median and standard deviation of charges across key categorical variables. Visualizations including violin plots, bar charts and scatter plots were created to examine charge distributions across groups and identify interaction effects between variables</p>
+</section>
+</section>
+<section id="result" class="level1">
+<h1>3. Result</h1>
+<p>Insurance charges range from 1204 to 32.559 with a mean of 10.060 and a median of 9124. The distribution is right-skewed with <strong>the majority of customers clustered around lower-to-mid cost values</strong> and a <strong>smaller group of high-cost customers</strong> that pulls the mean upward. The high-cost tail suggests the presence of a subgroup driving large charges.</p>
+<p>The summary tables reveal clear variation in insurance charges across several groups:</p>
+<ul>
+<li><p><code>smoker</code> status produces the largest difference in mean charges. Smokers pay nearly double non-smokers, making it the most important variable to investigate further. Smoker status amplifies also the effect of BMI on charges.</p></li>
+<li><p>Customers with a <code>chronic_condition</code> pay 52% more on average than those without, establishing it as the second strongest signal. Having a chronic condition amplifies also the effect that age increase has on charges.</p></li>
+<li><p><code>age_group</code> and <code>bmi_category</code> both show consistent patterns, where charges increase steadily as age and BMI rise.</p></li>
+<li><p>The <code>risk_score</code> composite variable shows a positive association with charges, validating the variable as a meaningful signal of claims history.</p></li>
+<li><p><code>exercise_level</code> follows the opposite direction, with lower activity associated with higher charges.</p></li>
+<li><p><code>plan_type</code> shows moderate differences as charges increase from basic plan to premium.</p></li>
+<li><p><code>sex</code> and <code>region</code> show very low variation across groups suggesting these variables are unlikely to contribute meaningfully to a regression model.</p></li>
+</ul>
+<p>Overall the descriptive analysis points to <code>smoker</code>, <code>chronic_condition</code>, <code>age</code> and <code>bmi</code> as the primary drivers of insurance cost variation and these will form the core predictors in the regression model in the following step.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>charges_distr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>charges_stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+    mean median    sd   min    max
+   &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;
+1 10060.  9124. 4574. 1204. 32559.</code></pre>
+</div>
+</div>
+<p>The table and plot show that smokers pay nearly double compared to non-smokers, with a median around 16.000 compared to roughly 8500 for non-smokers. This makes <code>smoker</code> one of the strongest variable to differentiate insurance costs.</p>
+<p>The plot shows also the distribution for the groups, with non-smokers concentrated at lower values, with a relatively uniform distribution and few outliers. Smokers shows a different distribution, with two peaks suggesting that there are two distinct subgroups withing the smokers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>tbl_smoker</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  smoker     n   mean median    sd
+  &lt;fct&gt;  &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 0        896  8586.  8232. 3274.
+2 1        204 16537. 16392. 3779.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>charges_distrib_smoker_var</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Customers with chronic conditions have a median charge approximately 4000 higher than those without, making it the second strongest variable after <code>smoker</code> in differentiation of charges.</p>
+<p>Both groups show a right skew distribution, with the non-chronic group concentrated at lower values with a long tail, indicating that most customer pay lower prices, but a few have very higher costs. The group with chronic conditions shows a more evenly spread distribution suggesting that higher costs are more consistent across the group.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>tbl_chronic</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  chronic_condition     n   mean median    sd
+  &lt;fct&gt;             &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 0                   832  8929.  8096. 4054.
+2 1                   268 13573. 12700. 4315.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>charges_distr_chronic</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Mean charges increase steadily from young adulthood to late adulthood. The overlapping error bars indicate substantial within-group variation, meaning age alone does not determine cost but the directional trend is clear and consistent.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>tbl_age</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  age_group            n   mean median    sd
+  &lt;ord&gt;            &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 young adulthood    455  8949.  8059. 4279.
+2 middle adulthood   537 10536.  9732. 4442.
+3 late adulthood     108 12381. 11150. 5152.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>charges_age_group</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Charges rise steadily also with the increase of BMI group, from underweight to obese. As with age, bars overlap substantially, indicating that the difference between neighboring categories is not clean-cut at the individual level, even though the overall trend is clear.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>tbl_bmi_cat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+  bmi_category     n   mean median    sd
+  &lt;ord&gt;        &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 underweight     33  8167.  6853. 4106.
+2 normal         291  9294.  8675. 4370.
+3 overweight     471 10116.  9039. 4429.
+4 obese          305 10910.  9845. 4863.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>charges_bmi_group</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The distribution of charges per <code>risk_group</code> shows that the higher risk scores are associated with higher charges. The high risk group shows both a higher median and a much wider interquartile range than no risk and low risk groups. This validates <code>risk_score</code> as a meaningful composite variable.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>tbl_risk</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  risk_group     n   mean median    sd
+  &lt;ord&gt;      &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 no risk      699  9253.  8190. 4424.
+2 low risk     282 10784. 10019. 4232.
+3 high risk    119 13092. 11897. 4701.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>charges_risk_score</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The first summary table explores <code>plan_type</code> statistics and, as expected, charges increase from basic to standard to premium.</p>
+<p>The second table investigates <code>exercise_level</code>, showing that charges decrease as exercise level increases, suggesting physical activity is associated with lower insurance costs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>tbl_plan</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  plan_type     n   mean median    sd
+  &lt;ord&gt;     &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 basic       339  9062.  8093. 4227.
+2 standard    553 10228.  9132. 4677.
+3 premium     208 11244. 10342. 4525.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>tbl_exercise</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  exercise_level     n   mean median    sd
+  &lt;ord&gt;          &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 low              307 11576. 10406. 4920.
+2 medium           583  9775.  8896. 4372.
+3 high             210  8639.  7723. 3966.</code></pre>
+</div>
+</div>
+<p>Statistical summaries were created also for variables like <code>sex</code> and <code>region</code>. Mean charges are very similar between females and males suggesting <code>sex</code> has low influence on insurance costs. Regional differences are also very low, indicating geography does not drive cost variation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>tbl_sex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  sex        n   mean median    sd
+  &lt;fct&gt;  &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 female   551 10113.  9353. 4445.
+2 male     549 10008.  8967. 4704.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>tbl_region</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+  region     n   mean median    sd
+  &lt;fct&gt;  &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
+1 east     253  9854.  9199. 4550.
+2 north    263 10180.  8976. 4771.
+3 south    320 10306.  9418. 4526.
+4 west     264  9841.  9044. 4461.</code></pre>
+</div>
+</div>
+<p>The following plot examines whether the relationship between <code>bmi</code> and <code>charges</code> differs between smokers and non-smokers. The two regression lines reveal a clear interaction as the slope is steeper for smokers. This means that as BMI increases, costs grow much faster for smokers than for non-smokers, suggesting that the two variables do not act independently but amplify each other’s effect on charges.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>charges_bmi_smokers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This second scatter plot examines whether the relationship between <code>bmi</code> and <code>charges</code> differs between people with chronic condition and people without. Unlike the previous plot, the two regression lines for chronic condition status run roughly parallel, this means chronic condition raises baseline costs but does not amplify the BMI effect.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>charges_chronic_bmi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This last scatter plot examines whether the relationship between <code>age</code> and <code>charges</code> differs between customers with and without chronic conditions. The two regression lines reveal a clear interaction as the slope gets steeper for customers with chronic conditions. This indicates that as age increases, costs grow faster for customers affected by chronic conditions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>charges_age_chronic</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="regression-analysis" class="level1">
+<h1>4. Regression analysis</h1>
+<p>The analysis was conducted by building a sequence of linear regression models of increasing complexity, progressively adding predictors to understand their individual and combined contributions to insurance charges.</p>
+<p>All variables tested and included in the models were selected based on evidence from the descriptive analysis phase: each showed a meaningful difference in average charges when comparing relevant subgroups.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>model_comparison</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  model                                 r_squared adjusted_r_squared residual_se
+  &lt;chr&gt;                                     &lt;dbl&gt;              &lt;dbl&gt;       &lt;dbl&gt;
+1 Model 0: smoker                           0.457              0.456       3373.
+2 Model 1: + chronic_condition              0.619              0.618       2827.
+3 Model 2: + age + bmi                      0.690              0.689       2550.
+4 Model 3: + exercise_level + risk_sco…     0.733              0.731       2371.
+5 Model 4: + plan_type                      0.746              0.744       2314.
+6 Model 5: + smoker:bmi + chronic_cond…     0.753              0.751       2283.</code></pre>
+</div>
+</div>
+<p>The initial model (<strong>Model 0</strong>) included only the binary variable <code>smoker</code>, which alone explained 46% of the variance in charges. This confirmed smoking status as the single strongest predictor in the data set, with smokers being charged on average approximately 7951 more than non-smokers.</p>
+<p><strong>Model 1</strong> includes <code>chronic_condition</code> as it was the second strongest predictor of insurance charges. This addition led to a substantial improvement in explanatory power (62%) and reduced residual error to 2827, confirming the importance of health status in pricing. This substantial improvement confirmed that health history carries significant explanatory power, with customers affected by a chronic condition paying on average around 4291 more than healthy customers.</p>
+<p><strong>Model 2</strong> incorporated <code>age</code> and <code>bmi</code> improving performance (70%), suggesting that demographic and physiological factors play an important role alongside behavioral and medical variables. Both variables showed the expected directional effects: each additional year of age was associated with an average increase of approximately 76 in charges and each additional BMI unit with an increase of approximately 165.</p>
+<p><code>exercise_level</code> and <code>risk_score</code> were added to <strong>Model 3</strong>. The model’s explanatory power improved further to (73%), with <code>risk_score</code> showing a notable contribution: each unit increase was associated with an average charge increase of approximately 975.</p>
+<p><strong>Model 4</strong> included <code>plan_type</code> reaching an explanatory power of 74%. This suggests that the variable captures limited variance beyond the other predictors already in the model.</p>
+<p><strong>Model 5</strong>, in addition to all the variables from model 4, it incorporates two interaction terms: <code>smoker</code> x <code>bmi</code> and <code>chronic_condition</code> x <code>age</code>. These interactions were found during the descriptive analysis: plots comparing groups suggested that the effect of BMI on charges was amplified among smokers, and that the age-related increase in charges was steeper for customers with chronic conditions.</p>
+<p>The model is quite complex and gains over the previous version are modest, but it achieves the <strong>lowest residual standard error (2283)</strong> and the <strong>highest explained variance (75%)</strong>, bringing the model closer to capturing how risk factors realistically interact in an insurance context. Specifically, the model indicates that for each unit increase in BMI, smokers face an additional charge increase of approximately 187 on top of the baseline BMI effect of 128. For each additional year of age, customers with a chronic condition pay approximately 43 more on top of the baseline age effect of 59.</p>
+<p><strong>Diagnostics</strong></p>
+<p>In the comparison of the models, <strong>additional plots</strong> were created to have <strong>visual proof of improvement</strong> from model 1 to 5.</p>
+<p>The residual plot shows the development of residuals among the models. Model 1 shows the points form four distinct vertical lines because <code>smoker</code> and <code>chronic_condition</code> are booleans, so with only those two predictors the model can produce 4 distinct predicted values, one for each combination of values. Every customer who shares the same profile gets the same prediction, regardless of their actual charges. This is a clear sign that the model is too simple.</p>
+<p>From Model 2 onward, the introduction of continuous variables like <code>age</code> and <code>bmi</code> breaks those columns apart into a cloud. Models 4 and 5 come closest to the roughly circular, symmetric cloud centered on zero, which is the ideal shape for the residual plots. In all four plots there are a few outliers indicating that there are some customers whose charges the model struggles to predict accurately.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>residual_comparison</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The actual vs predicted plot provides a visual diagnostic of how the models fit. In Model 1, the same column pattern reappears as the model can only output a few predicted values, so points stack into vertical stripes.</p>
+<p>From Model 2 onward the cloud aligns much more neatly along the diagonal. Models 4 and 5 show the tightest alignment, with the cloud narrowing around the line especially in the middle range of charges. From model 2 to 5 it is visible how points are concentrated to the lower part of the diagonal, which means that most customers have relatively low charges. While the top part of the data is slightly more scattered, indicating that the model has more difficulties guessing the exact charges for higher cases.</p>
+<p>Model 5’s plots show the best overall fit, justifying the final choice.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>real_predicted_comparison</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The Q-Q plot for model 5 shows that most of the data behaves normally, laying on the red line, while the tails show a certain deviation, pointing out that a smaller number of customers are poorly predicted.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">resid</span>(model_5))</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(<span class="fu">resid</span>(model_5), <span class="at">col =</span> <span class="st">"red"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="long_report_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Conclusion</strong></p>
+<p>In short, the exercise requires the answer to three questions:</p>
+<ul>
+<li><p>understand if pricing follows reasonable patterns,</p></li>
+<li><p>which factors drive costs the most,</p></li>
+<li><p>if a regression model could be used as support for future pricing of similar customers.</p></li>
+</ul>
+<p>I recognize that Model 3 - 4 could be more suitable for the first two questions, as the models are less complicated and easier to explain. But considering the last question, I opted for <strong>Model 5 as final model</strong>, because it is the model with the lowest prediction error which directly translates to better estimates for new customers.</p>
+</section>
+<section id="interpretation-and-conclusions" class="level1">
+<h1>5. Interpretation and conclusions</h1>
+<p><strong>Factors correlated with costs</strong></p>
+<p>The analysis suggests that behavioral and health-related factors drive costs more clearly, while demographic variables like age and BMI play an important supporting role. Smoking alone accounts for a substantial portion of the variance (46% in the baseline model) and the presence of a chronic condition adds significant explanatory power on top of it (62% in model 1). These variables do not act in isolation: the interaction terms included in the final model reveal that the cost penalty associated with a high BMI is meaningfully amplified among smokers and that the age-related increase in charges is steeper for customers with a chronic condition. Beyond these primary drivers, exercise level, risk score and plan type also show a measurable association with charges, contributing to a more complete picture of cost variation across customers.</p>
+<p><strong>Results</strong></p>
+<p>The analysis shows that insurance pricing in this dataset follows patterns that are consistent with what would be expected from a real scenario: customers who smoke, carry a chronic condition, are older, or have a higher BMI are all associated with higher charges. The diagnostic plots support this interpretation: the residuals are approximately normally distributed for the majority of observations and the predicted vs.&nbsp;actual charges plot shows that the model tracks the real values reasonably well across most of the data range. Some difficulty remains in predicting charges for high-cost customers, which is visible in the heavier tails of the Q-Q plot and the increased scatter at higher charge values, but the model performs reliably for the bulk of the observations.</p>
+<p>Overall, the results suggest that pricing does follow reasonable patterns and that a linear regression model can serve as a useful support tool for future pricing decisions, particularly for customers who fall within the typical range of the observed data.</p>
+<p><strong>Limitations and improvements</strong></p>
+<p>The final model explains 75% of the variance in charges, meaning that 25% of the variation remains unaccounted for. This suggests that relevant variables are missing from the data set. Collecting additional factors such as specific diagnoses or medical history, occupation or socioeconomic status could all contribute to increase the quality of the prediction of charges.</p>
+<p>Linear regression assumes that relationships between predictors and the outcome are linear, which may not correspond to reality across the full range of the data. It would be interesting to try polynomial terms in the linear regression to capture non-linear patterns or testing non linear models, like random forest.</p>
+<p>The model was also built and evaluated on the same data set without a formal train-test split, so the reported R² may slightly overestimate how well the model would perform on new, unseen data. Using cross-validation to evaluate model performance would provide a more honest estimate of how well the model generalizes beyond the current data set.</p>
+</section>
+<section id="self-reflection" class="level1">
+<h1>6. Self-reflection</h1>
+<p>I think this project is well structured and covers the full pipeline from data understanding and cleaning through descriptive analysis, regression modeling and interpretation. I chose to work in modules (the scripts) and to collect the results in a comprehensive long report (<em>long_report.qmd</em>). This document has then been compressed in a pdf version (short_report.pdf) that summarizes the key findings of the full analysis. I made an effort to be thorough and look at the data from a few different angles. What I’m most proud of is the descriptive analysis phase where some really interesting connections emerged that made the rest of the analysis much stronger.</p>
+<p>The most challenging part of the project was describing the actual meaning behind the visual diagnostics of the models and the reasoning behind model selection. I find it difficult to find a balanced model complexity without falling into wanting to maximize R². In this case I landed in a decision considering the context and the assignment, but it required some thinking.</p>
+<p>Regarding the grade, I believe the work meets the requirements for VG. At the G level, I completed all required components: data understanding and description (<em>script 01</em>), cleaning and preparation (<em>script 02</em>), descriptive analysis (<em>script 03</em>), regression analysis (<em>script 04</em>), interpretation and conclusions (<em>long_report.qmd</em>) and self-reflection (<em>long_report.qmd</em>). At the VG level, I compared five model specifications with motivated justifications for each step (<em>script 04</em>), discussed model fit and evaluation using multiple diagnostic tools (<em>script 04</em>), reasoned about the model’s strengths, weaknesses and limitations and reflected on concrete improvements that could be made to the analysis (<em>long_report.qmd</em>).</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

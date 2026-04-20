@@ -13,7 +13,10 @@ data_clean <- data_clean %>%
     plan_type = str_trim(plan_type),
     plan_type = str_to_lower(plan_type)
   )
-    
+
+cat_cols <- c("sex", "region", "smoker", "chronic_condition",
+              "exercise_level", "plan_type")
+
 checking_inconsistencies_data_clean <- cat_cols %>%
   set_names() %>%
   map(~ sort(unique(data_clean[[.x]])))
