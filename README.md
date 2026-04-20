@@ -19,8 +19,8 @@ This project analyzes factors influencing insurance costs and builds regression 
 
 In the `report/` folder you can:
 
-1.  Open `short_report.pdf` for a short swedish version of the report.
-2.  Open `long_report.Rmd` to view a longer and interactive version of the analysis combined with the results.\
+1.  Open `short_report.pdf` for a short Swedish version of the report.
+2.  Open `long_report.Rmd` and `Run All` code blocks to view a longer and interactive version of the analysis combined with the results.\
     (The visual mode gave some output issues, but running all the code blocks in source mode worked without problems).
 
 ## Required Packages
